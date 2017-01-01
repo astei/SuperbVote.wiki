@@ -1,0 +1,217 @@
+The strong point of SuperbVote is how configurable and elegant its configuration is.
+
+# Example
+
+```yaml
+# SuperbVote configuration
+# A superb vote plugin made by Tux.
+#
+# https://minecraft.minimum.io/wiki/SuperbVote
+
+# Database configuration.
+# Currently supported: "json".
+storage:
+  database: json
+  json:
+    file: votes.json
+  mysql:
+    host: 127.0.0.1
+    username: root
+    password: topsecret
+    database: superbvote
+    table: votes
+    read-only: false
+
+# General vote configuration.
+votes:
+  # At least this many seconds need to pass before allowing another vote (per-service). This will apply per service.
+  # Default: 3600 seconds (1 hour)
+  cooldown-per-service: 3600
+
+  # Whether or not to treat the server as online-mode. This is mostly required for BungeeCord setups.
+  force-online-mode: false
+
+# Rewards. This is the main section you will need to edit. Ordering is important.
+rewards:
+  # Example of matchers.
+  - if:
+      permission: superbvote.test
+      chance: 100
+      service: SpecialService
+    commands:
+    - give %player% diamond 4
+    player-message: "&aThanks for meeting nearly impossible conditions, you have been rewarded with 4 diamonds and $1000."
+    broadcast-message: "&a%player% got really lucky and was rewarded with 4 diamonds and $1000!"
+  # Default rewards are defined by having no preconditions. Place it at the bottom of the config.
+  - if: {}
+    commands:
+    - eco give %player% 1000
+    player-message: "&aThanks for voting for us on %service%, you have been rewarded with $1000."
+    broadcast-message: "&a%player% has voted for us on %service% and was rewarded with $1000!"
+
+# Whether or not players need to be online to vote. If set, offline player votes are queued for when the player next logs in.
+require-online: true
+
+# Broadcast settings:
+broadcast:
+  # Should we broadcast votes at all?
+  enabled: true
+
+  # Should we tell players if they voted?
+  message-player: true
+
+  # Should we broadcast queued votes?
+  queued: true
+
+# Vote command.
+vote-command:
+  enabled: false
+  text: |-
+    You could vote for us, but the owner forgot to add the list of websites to vote at!
+
+# Vote reminder.
+vote-reminder:
+  message: "&cDon't forget to vote for us! You currently have &a%votes%&c votes."
+  on-join: true
+  repeat: 180
+
+# Controls the /sv <top/leaderboard> command.
+leaderboard:
+  # Supported: text, scoreboard
+  display: text
+
+  # The text format supports pagination.
+  text:
+    per-page: 10
+    header: "&c&m         &r&b Top Voters &r&c&m         &r"
+    entry: "&e%num%. &7%player% (&e%votes%&7 votes)"
+
+  # Control the scoreboard.
+  scoreboard:
+    title: Top voters
+    max: 10
+
+# Control top player signs.
+top-player-signs:
+  format:
+  - "#%num%"
+  - ""
+  - "%player%"
+  - "&l%votes% &rvotes"
+```
+
+## Options
+
+### storage
+
+#### database
+
+This specifies the storage for votes. Currently, only 'json' and 'mysql' storage is supported.
+
+#### json options
+
+* **file**: Where the votes should be stored, relative to the SuperbVote plugin directory.
+
+#### mysql options
+
+* **host**: Where your MySQL server is running.
+* **port**: The port where your MySQL server is listening.
+* **username**: The username used to authenticate to MySQL.
+* **password**: The password used to authenticate to MySQL.
+* **database**: The database where you are storing voting data.
+* **table**: The table where the voting data will be stored.
+
+### votes
+
+#### cooldown-per-service
+
+If someone has voted on this service, they must wait this specific period of time before being allowed to vote again. Default is 3600 seconds (one hour).
+
+#### force-online-mode
+
+Whether or not to always treat the server as online-mode. This is mostly required for BungeeCord setups. Default is false.
+
+### rewards
+
+This is a list of rewards to dispense. Order is important; the first condition that is met will be used, unless you are using cascading.
+
+#### if
+
+This option specifies the conditions that must be met in order for the reward to be given to the player.
+
+* **permission**: Matches if the player has the specified permission. Requires the player be online to receive the reward. 
+* **chance**: Matches if a <code>1/x</code> chance is met.
+* **service**: Matches if the vote came from the specified server list.
+* **services**: If no <code>service</code> matcher is specified, then match if the service used is in this list.
+* **cumulative-votes**: Matches if exactly <code>x</code> votes have been made (including the vote currently being made).
+
+#### commands
+
+Specifies the commands to execute to dispense the reward. Placeholders available:
+
+* <code>%player%</code>: The current player's name.
+* <code>%service%</code>: The service where the vote originated.
+
+#### player-message / broadcast-message
+
+Specifies the message to broadcast to the player and to all players, respectively. Color codes may be used. Placeholders available:
+
+* <code>%player%</code>: The current player's name.
+* <code>%service%</code>: The service where the vote originated.
+* **Optional**: [clip's PlaceholderAPI placeholders](https://www.spigotmc.org/resources/placeholderapi.6245/) may be used if the player is online. <code>require-online</code> is recommended in this case.
+
+#### allow-cascading
+
+Whether or not to continue looking for vote rewards if this reward matches. Note that chance rewards will always only match once. If this is false, and the reward is matched, no more matching is done, even if previous votes were cascaded.
+
+### require-online
+
+If set, the player must be online or the reward will not be dispensed until the player logs in.
+
+### broadcast
+
+This option allows you to tweak broadcasting. It can be disabled entirely or queued votes can be disabled.
+
+**Optional**: [clip's PlaceholderAPI placeholders](https://www.spigotmc.org/resources/placeholderapi.6245/) may be used if the player is online. <code>require-online</code> is recommended in this case.
+
+### vote-reminders
+
+Vote reminders were introduced in 0.1.1.
+
+#### message
+
+Specifies the message to broadcast to players to remind them to vote. Placeholders available:
+
+* <code>%player%</code>: The current player's name.
+* <code>%votes%</code>: The number of votes the player has.
+* **Optional**: [clip's PlaceholderAPI placeholders](https://www.spigotmc.org/resources/placeholderapi.6245/) may be used if the player is online.
+
+#### on-join / repeat
+
+<code>on-join</code> reminds the player to vote when they log in, <code>repeat</code> will repeat the message every x seconds specified.
+
+### leaderboard
+
+#### display
+
+Lets you modify how the leaderboard is displayed.
+
+* **text**: The default. Supports pagination.
+* **scoreboard**: Shows the players in a scoreboard. No pagination supported.
+
+#### text options
+
+* **per-page**: Lets you modify the number of players shown per page (default is 10).
+* **header**: The header displayed with <code>/sv top</code>.
+* **entry**: The display for all entries in <code>/sv top</code>. Placeholders available are <code>%num%</code> (position in the leaderboard), <code>%player%</code> (the player's name) and <code>%votes%</code> (the player's current vote count).
+
+#### scoreboard options
+
+* **title**: Allows editing the scoreboard's title.
+* **max**: Lets you control the maximum number of players displayed on the leaderboard. Default is 10, can only be 16 maximum.
+
+### top-player-signs
+
+#### format
+
+This is a list with the format for signs. You can use the same placeholders as for [[#text options|text leaderboards]].
