@@ -1,6 +1,0 @@
-Installing SuperbVote is very easy:
-
-* '''Make sure Java 8 is installed.'''
-* Download the JAR file from the [https://www.spigotmc.org/resources/superbvote.11626/ SpigotMC resources section] and place it in your Bukkit plugins folder.
-* Start your proxy.
-* SuperbVote is now installed and can now be [[SuperbVote/Configuration|configured]].
