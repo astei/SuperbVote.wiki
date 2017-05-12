@@ -9,7 +9,7 @@ The strong point of SuperbVote is how configurable and elegant its configuration
 # https://minecraft.minimum.io/wiki/SuperbVote
 
 # Database configuration.
-# Currently supported: "json".
+# Currently supported: json and mysql.
 storage:
   database: json
   json:
