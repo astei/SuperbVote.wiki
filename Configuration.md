@@ -1,4 +1,4 @@
-The strong point of SuperbVote is how configurable and elegant its configuration is.
+SuperbVote is highly configurable.
 
 # Example
 
@@ -6,10 +6,9 @@ The strong point of SuperbVote is how configurable and elegant its configuration
 # SuperbVote configuration
 # A superb vote plugin made by Tux.
 #
-# https://minecraft.minimum.io/wiki/SuperbVote
+# https://github.com/minecrafter/SuperbVote/wiki
 
 # Database configuration.
-# Currently supported: json and mysql.
 storage:
   database: json
   json:
@@ -30,6 +29,9 @@ votes:
 
   # Whether or not to treat the server as online-mode. This is mostly required for BungeeCord setups.
   force-online-mode: false
+
+  # Whether or not to treat fake votes as real votes
+  process-fake-votes: true
 
 # Rewards. This is the main section you will need to edit. Ordering is important.
 rewards:
@@ -64,8 +66,11 @@ broadcast:
   queued: true
 
 # Vote command.
+# See http://www.minecraftforum.net/forums/minecraft-discussion/redstone-discussion-and/351959-1-9-json-text-component-for-tellraw-title-books
+# and https://www.minecraftjson.com for json text format
 vote-command:
   enabled: false
+  use-json-text: false
   text: |-
     You could vote for us, but the owner forgot to add the list of websites to vote at!
 
