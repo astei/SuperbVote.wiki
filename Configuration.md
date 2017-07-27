@@ -145,7 +145,7 @@ This is a list of rewards to dispense. Order is important; the first condition t
 This option specifies the conditions that must be met in order for the reward to be given to the player.
 
 * **permission**: Matches if the player has the specified permission. Requires the player be online to receive the reward. 
-* **chance**: Matches if a <code>1/x</code> chance is met.
+* **chance**: Matches if a <code>1/x</code> chance is met. For instance, if this is set to `8`, then one out of eight times, this reward will match.
 * **service**: Matches if the vote came from the specified server list.
 * **services**: If no <code>service</code> matcher is specified, then match if the service used is in this list.
 * **cumulative-votes**: Matches if exactly <code>x</code> votes have been made (including the vote currently being made).
