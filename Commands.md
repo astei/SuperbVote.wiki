@@ -10,10 +10,10 @@ Shows the top players.
 
 You can grant this permission using `superbvote.top`.
 
-# /sv pastetop <amount>
+# /sv pastetop [amount]
 Pastes the top [amount] players.
 
-# /sv fakevote <player> [service]
+# /sv fakevote [player] [service]
 Issues a fake vote for the specified player.
 
 # /sv reload
