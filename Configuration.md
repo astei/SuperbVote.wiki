@@ -151,7 +151,7 @@ This option specifies the conditions that must be met in order for the reward to
 * **service**: Matches if the vote came from the specified server list.
 * **services**: If no <code>service</code> matcher is specified, then match if the service used is in this list.
 * **cumulative-votes**: Matches if exactly <code>x</code> votes have been made (including the vote currently being made).
-* **script**: Runs the `matchVote` function of a specified JavaScript file using Nashorn. For instance, [this script](https://github.com/minecrafter/SuperbVote/blob/master/scripts/matchers/check_service_name_is_palindrome.js) checks if the service name is a palindrome.
+* **script**: Runs the `matchVote` function of a specified JavaScript file using Nashorn. Learn more at [[Script Matcher]].
 
 #### commands
 
