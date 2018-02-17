@@ -22,15 +22,20 @@ function palindrome(word) {
 **Note**: While this doesn't require `require-online: true`, it is highly recommended.
 
 ```js
-var Bukkit = Java.type('org.bukkit.Bukkit')
-var server = Bukkit.getServer()
-
 function matchVote(vote) {
     var player = server.getPlayer(vote.uuid)
     if (player == null) return false
     return player.address.address.hostAddress === '127.0.0.1'
 }
 ```
+
+## JavaScript environment
+
+You are in a bare-bones JavaScript support. Essentially, if it's bare ECMAScript 5, it'll work. (That means no DOM or Node.js bells and whistles, but see below for more detail.)
+
+For convenience, the current Bukkit `Server` is exposed as the global `server`, and there is a helper method `callSync(fn)` that runs the specified `fn` in the main thread and returns its result.
+
+Your best resources for working with this environment include the [Nashorn documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/), [Mozilla's comprehensive JavaScript documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript) and the [Spigot API reference](https://hub.spigotmc.org/javadocs/spigot/index.html?overview-summary.html).
 
 ## API
 
