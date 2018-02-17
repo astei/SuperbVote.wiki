@@ -8,6 +8,9 @@ SuperbVote is highly configurable.
 #
 # https://github.com/minecrafter/SuperbVote/wiki
 
+# Once you've configured SuperbVote, add it to our official server list, CraftServers.net:
+# Official server list: https://www.craftservers.net/
+
 # Database configuration.
 storage:
   database: json
@@ -23,22 +26,20 @@ storage:
 
 # General vote configuration.
 votes:
-  # At least this many seconds need to pass before allowing another vote (per-service). This will apply per service.
+  # At least this many seconds must pass before allowing another vote (per-service). This will apply per service.
   # Default: 3600 seconds (1 hour)
   cooldown-per-service: 3600
-
-  # Whether or not to treat the server as online-mode. This is mostly required for BungeeCord setups.
-  force-online-mode: false
 
   # Whether or not to treat fake votes as real votes
   process-fake-votes: true
 
 # Rewards. This is the main section you will need to edit. Ordering is important.
 rewards:
-  # Example of matchers.
+  # Example of matchers. See https://github.com/minecrafter/SuperbVote/wiki/Configuration#if for a full list of available
+  # matchers.
   - if:
       permission: superbvote.test
-      chance: 100
+      chance-pecentage: 5
       service: SpecialService
     commands:
     - give %player% diamond 4
@@ -145,10 +146,12 @@ This is a list of rewards to dispense. Order is important; the first condition t
 This option specifies the conditions that must be met in order for the reward to be given to the player.
 
 * **permission**: Matches if the player has the specified permission. Requires the player be online to receive the reward. 
-* **chance**: Matches if a <code>1/x</code> chance is met. For instance, if this is set to `8`, then one out of eight times, this reward will match.
+* **chance-fractional**: Matches if a <code>1/x</code> chance is met. For instance, if this is set to `8`, then one out of eight times, this reward will match.
+* **chance-percentage**: Matches if a <code>x%</code> chance is met. For instance, if this is set to `8`, then this reward will match with 8% probability.
 * **service**: Matches if the vote came from the specified server list.
 * **services**: If no <code>service</code> matcher is specified, then match if the service used is in this list.
 * **cumulative-votes**: Matches if exactly <code>x</code> votes have been made (including the vote currently being made).
+* **script**: Runs the `matchVote` function of a specified JavaScript file using Nashorn. For instance, [this script](https://github.com/minecrafter/SuperbVote/blob/master/scripts/matchers/check_service_name_is_palindrome.js) checks if the service name is a palindrome.
 
 #### commands
 
@@ -194,6 +197,8 @@ Specifies the message to broadcast to players to remind them to vote. Placeholde
 #### on-join / repeat
 
 <code>on-join</code> reminds the player to vote when they log in, <code>repeat</code> will repeat the message every x seconds specified.
+
+To disable the vote reminder entirely, set `on-join` to `false` and `repeat` to `-1`.
 
 ### leaderboard
 
