@@ -1,8 +1,6 @@
-# Script Matcher
+SuperbVote includes a `script` matcher that will run an arbitrary JavaScript file of your choice as a matcher. SuperbVote uses the [Nashorn JavaScript engine](https://blogs.oracle.com/nashorn/) to run your matcher. This is excellent for adding functionality SuperbVote doesn't include out of the box, such as integrating your own custom vote matching functionality.
 
-SuperbVote includes a `script` matcher that will run an arbitrary JavaScript file of your choice as a matcher. This is excellent for adding functionality SuperbVote doesn't include out of the box, such as integrating your own custom vote matching functionality.
-
-Note that your script will be run asynchronously, and it will not be safe to access resources normally accessed in the main thread.
+Note that your script will be run asynchronously, and it will not be safe to access resources normally accessed in the main thread. The Nashorn engine also has a non-trivial warmup time, so votes may be delayed as Nashorn initializes (there is no server lag as SuperbVote runs matchers asynchronously).
 
 ## Example matcher
 
