@@ -31,15 +31,17 @@ function matchVote(vote) {
 
 ## JavaScript environment
 
-You are in a bare-bones JavaScript support. Essentially, if it's bare ECMAScript 5, it'll work. (That means no DOM or Node.js bells and whistles, but see below for more detail.)
+You are in a standalone JavaScript environment (that means no DOM or Node.js bells and whistles, but see below for more detail).
 
-For convenience, the current Bukkit `Server` is exposed as the global `server`, and there is a helper method `callSync(fn)` that runs the specified `fn` in the main thread and returns its result.
+Bare ECMAScript 5 will work fine, and functionality that Nashorn adds (such as `Java.type()`) works as well, so you can access the Bukkit API.
+
+For convenience, the current Bukkit `Server` is exposed as the global `server`, and there is a helper method `callSync(fn)` that runs the specified `fn` in the main server thread and returns its result (in a blocking fashion).
 
 Your best resources for working with this environment include the [Nashorn documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/), [Mozilla's comprehensive JavaScript documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript) and the [Spigot API reference](https://hub.spigotmc.org/javadocs/spigot/index.html?overview-summary.html).
 
 ## API
 
-`function matchVote(vote)` - called when SuperbVote receives a vote.
+`function matchVote(vote)` - called when SuperbVote receives a vote. This function is blocking and **must** return `true` or `0` for the vote to match.
 
 ## Vote object
 
