@@ -45,14 +45,14 @@ Your best resources for working with this environment include the [Nashorn docum
 
 ## Context object
 
-The `ctx` object passed into your listener contains two properties:
+The `ctx` object passed into your match contains two properties:
 
 * `vote`: Vote object, described below.
 * `currentVotes`: The number of votes the player currently has, _excluding_ the vote to be added. (That is, if this will be the first time the player has voted, this will be `0`, not `1`.)
 
 ## Vote object
 
-The `vote` object passed to `matchVote` can be manipulated like a regular JavaScript object.
+The `vote` object inside the `ctx` object contains the following properties.
 
 * `String name`
 * `UUID uuid` - **Java object**
