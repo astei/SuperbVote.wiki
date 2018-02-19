@@ -1,4 +1,4 @@
-SuperbVote is highly configurable.
+SuperbVote is designed to be flexible, so we've put effort into making it a highly configurable vote listener.
 
 # Example
 
