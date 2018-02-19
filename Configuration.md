@@ -152,6 +152,9 @@ This option specifies the conditions that must be met in order for the reward to
 * **services**: If no <code>service</code> matcher is specified, then match if the service used is in this list.
 * **cumulative-votes**: Matches if exactly <code>x</code> votes have been made (including the vote currently being made).
 * **script**: Runs the `matchVote` function of a specified JavaScript file using Nashorn. Learn more at [[Script Matcher]].
+* **group**: Matches if the voter is in the specified group. Requires [Vault](https://dev.bukkit.org/projects/vault). (While this can work without `require-online: true`, it is highly recommended to set it to ensure the proper world is used.)
+* **groups**: If no <code>group</code> matcher is specified, then match if the voter is in the specified groups. Requires [Vault](https://dev.bukkit.org/projects/vault). (While this can work without `require-online: true`, it is highly recommended to set it to ensure the proper world is used.)
+* **world**: Matches if the player is in the specified world. (This requires `require-online` to be set to `true`.)
 
 #### commands
 
@@ -166,6 +169,7 @@ Specifies the message to broadcast to the player and to all players, respectivel
 
 * <code>%player%</code>: The current player's name.
 * <code>%service%</code>: The service where the vote originated.
+* <code>%votes%</code>: The current number of votes the player has.
 * **Optional**: [clip's PlaceholderAPI placeholders](https://www.spigotmc.org/resources/placeholderapi.6245/) may be used if the player is online. <code>require-online</code> is recommended in this case.
 
 #### allow-cascading
@@ -182,7 +186,11 @@ This option allows you to tweak broadcasting. It can be disabled entirely or que
 
 **Optional**: [clip's PlaceholderAPI placeholders](https://www.spigotmc.org/resources/placeholderapi.6245/) may be used if the player is online. <code>require-online</code> is recommended in this case.
 
-### vote-reminders
+### vote-command
+
+Allows you to toggle and edit the contents of the `/vote` command.
+
+### vote-reminder
 
 Vote reminders were introduced in 0.1.1.
 
