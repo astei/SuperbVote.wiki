@@ -151,6 +151,7 @@ This option specifies the conditions that must be met in order for the reward to
 * **service**: Matches if the vote came from the specified server list.
 * **services**: If no <code>service</code> matcher is specified, then match if the service used is in this list.
 * **cumulative-votes**: Matches if exactly <code>x</code> votes have been made (including the vote currently being made).
+* **every-cumulative-votes**: Matches if the the current number of votes (including the current vote) is a multiple of <code>x</code>.
 * **script**: Runs the `matchVote` function of a specified JavaScript file using Nashorn. Learn more at [[Script Matcher]].
 * **group**: Matches if the voter is in the specified group. Requires [Vault](https://dev.bukkit.org/projects/vault). (While this can work without `require-online: true`, it is highly recommended to set it to ensure the proper world is used.)
 * **groups**: If no <code>group</code> matcher is specified, then match if the voter is in the specified groups. Requires [Vault](https://dev.bukkit.org/projects/vault). (While this can work without `require-online: true`, it is highly recommended to set it to ensure the proper world is used.)
