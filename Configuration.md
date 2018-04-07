@@ -133,19 +133,21 @@ This specifies the storage for votes. Currently, only 'json' and 'mysql' storage
 
 If someone has voted on this service, they must wait this specific period of time before being allowed to vote again. Default is 3600 seconds (one hour).
 
-#### force-online-mode
+#### process-fake-votes
 
-Whether or not to always treat the server as online-mode. This is mostly required for BungeeCord setups. Default is false.
+Whether fake votes should add votes to the vote database. Default is `true`.
 
 ### rewards
 
 This is a list of rewards to dispense. Order is important; the first condition that is met will be used, unless you are using cascading.
 
+**SuperbVote always requires a reward that matches**, even when `require-online: true`. You need one reward with no matchers in the `if` section. **If you don't do this, votes by offline players might fail.** This behavior is planned to be improved in 0.5.
+
 #### if
 
-This option specifies the conditions that must be met in order for the reward to be given to the player.
+This option specifies the conditions that must be met in order for the reward to be given to the player. If you don't specify anything (leaving this as `{}`), SuperbVote will assume that all your votes match.
 
-* **permission**: Matches if the player has the specified permission. Requires the player be online to receive the reward. 
+* **permission**: Matches if the player has the specified permission. Requires that the player be online to be able to match this reward.
 * **chance-fractional**: Matches if a <code>1/x</code> chance is met. For instance, if this is set to `8`, then one out of eight times, this reward will match.
 * **chance-percentage**: Matches if a <code>x%</code> chance is met. For instance, if this is set to `8`, then this reward will match with 8% probability.
 * **service**: Matches if the vote came from the specified server list.
@@ -155,7 +157,7 @@ This option specifies the conditions that must be met in order for the reward to
 * **script**: Runs the `matchVote` function of a specified JavaScript file using Nashorn. Learn more at [[Script Matcher]].
 * **group**: Matches if the voter is in the specified group. Requires [Vault](https://dev.bukkit.org/projects/vault). (While this can work without `require-online: true`, it is highly recommended to set it to ensure the proper world is used.)
 * **groups**: If no <code>group</code> matcher is specified, then match if the voter is in the specified groups. Requires [Vault](https://dev.bukkit.org/projects/vault). (While this can work without `require-online: true`, it is highly recommended to set it to ensure the proper world is used.)
-* **world**: Matches if the player is in the specified world. (This requires `require-online` to be set to `true`.)
+* **world**: Matches if the player is in the specified world. Requires that the player be online to be able to match this reward.
 
 #### commands
 
