@@ -15,3 +15,7 @@ Place down a sign. The first line should be `[topvoter]` and the second line the
 This is mostly a matter of personal taste, and it simplifies the configuration. With an explicit reward, you can broadcast a message to players encouraging them to vote.
 
 **You do not have to run _any_ commands if you don't want to give a reward**. Just set `commands: []` in the reward block.
+
+# How do I disable the vote reminder?
+
+Set `vote-reminder.on-join` to `false` and `vote-reminder.repeat` to `-1`. [See this section](https://github.com/minecrafter/SuperbVote/wiki/Configuration#on-join--repeat).
