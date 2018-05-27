@@ -43,7 +43,7 @@ Your best resources for working with this environment include the [Nashorn docum
 
 `function matchVote(ctx)` - called when SuperbVote receives a vote. This function is blocking.
 
-With 0.5, you can return any truthy JavaScript object, and SuperbVote will assume that the vote matched. Prior to 0.5, you **must** return `true` or `0` for the vote to match.
+With 0.5 and higher, you can return any truthy JavaScript object, and SuperbVote will assume that the vote matched. Prior to 0.5, you **must** return `true` or `0` for the vote to match.
 
 ## Context object
 
