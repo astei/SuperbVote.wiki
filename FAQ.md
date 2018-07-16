@@ -4,7 +4,7 @@ Yes.
 
 # Why does SuperbVote show `%player%`?
 
-Update to SuperbVote 0.5 or above.
+Update to SuperbVote 0.5.1 or above, which should fix all of these cases.
 
 # How do I configure a top voter sign?
 
