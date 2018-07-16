@@ -39,14 +39,17 @@ rewards:
   # matchers.
   - if:
       permission: superbvote.test
-      chance-pecentage: 5
+      chance-percentage: 5
       service: SpecialService
     commands:
     - give %player% diamond 4
+    - eco give %player% 1000
     player-message: "&aThanks for meeting nearly impossible conditions, you have been rewarded with 4 diamonds and $1000."
     broadcast-message: "&a%player% got really lucky and was rewarded with 4 diamonds and $1000!"
-  # Default rewards are defined by having no preconditions. Place it at the bottom of the config.
-  - if: {}
+  # A default reward is required. Default rewards are defined by using default: true as a matcher. No other matchers can
+  # be used with this matcher and only one such reward can be the default reward.
+  - if:
+      default: true
     commands:
     - eco give %player% 1000
     player-message: "&aThanks for voting for us on %service%, you have been rewarded with $1000."
@@ -91,6 +94,7 @@ leaderboard:
     per-page: 10
     header: "&c&m         &r&b Top Voters &r&c&m         &r"
     entry: "&e%num%. &7%player% (&e%votes%&7 votes)"
+    page: "&7(page %page%/%total%)"
 
   # Control the scoreboard.
   scoreboard:
@@ -141,12 +145,13 @@ Whether fake votes should add votes to the vote database. Default is `true`.
 
 This is a list of rewards to dispense. Order is important; the first condition that is met will be used, unless you are using cascading.
 
-**SuperbVote always requires a reward that matches**, even when `require-online: true`. You need one reward with no matchers in the `if` section. **If you don't do this, votes by offline players might fail.** This behavior is planned to be improved in 0.5.
+**SuperbVote always requires a reward that matches**, even when `require-online: true`. You need one reward with `default: true` (or no matchers in the `if` section). **If you don't do this, the plugin will refuse to work until one is added.**
 
 #### if
 
 This option specifies the conditions that must be met in order for the reward to be given to the player. If you don't specify anything (leaving this as `{}`), SuperbVote will assume that all your votes match.
 
+* **default**: Marks the default reward. Can't be used with any other matcher.
 * **permission**: Matches if the player has the specified permission. Requires that the player be online to be able to match this reward.
 * **chance-fractional**: Matches if a <code>1/x</code> chance is met. For instance, if this is set to `8`, then one out of eight times, this reward will match.
 * **chance-percentage**: Matches if a <code>x%</code> chance is met. For instance, if this is set to `8`, then this reward will match with 8% probability.
@@ -164,6 +169,7 @@ This option specifies the conditions that must be met in order for the reward to
 Specifies the commands to execute to dispense the reward. Placeholders available:
 
 * <code>%player%</code>: The current player's name.
+* <code>%player_uuid%</code>: The current player's UUID (with dashes).
 * <code>%service%</code>: The service where the vote originated.
 
 #### player-message / broadcast-message
