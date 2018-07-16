@@ -4,7 +4,7 @@ Yes.
 
 # Why does SuperbVote show `%player%`?
 
-Update to SuperbVote 0.4 or above.
+Update to SuperbVote 0.5 or above.
 
 # How do I configure a top voter sign?
 
