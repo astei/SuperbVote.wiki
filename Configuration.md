@@ -183,7 +183,7 @@ Specifies the message to broadcast to the player and to all players, respectivel
 
 #### allow-cascading
 
-Whether or not to continue looking for vote rewards if this reward matches. Note that chance rewards will always only match once. If this is false, and the reward is matched, no more matching is done, even if previous votes were cascaded.
+Whether or not to continue looking for vote rewards if this reward matches. If this is false (or not set), and one of your reward matches, no more matching is done, even if previous rewards were cascaded.
 
 ### require-online
 
