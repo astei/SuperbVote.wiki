@@ -143,7 +143,9 @@ Whether fake votes should add votes to the vote database. Default is `true`.
 
 ### rewards
 
-This is a list of rewards to dispense. Order is important; the first condition that is met will be used, unless you are using cascading.
+This is a list of rewards to dispense.
+
+**Order is important; the first condition that is met will be used, unless you are using cascading.** This means that if you have a default reward at the very beginning, then it will be used _first_ and your other rewards won't work!
 
 **SuperbVote always requires a reward that matches**, even when `require-online: true`. You need one reward with `default: true` (or no matchers in the `if` section). **If you don't do this, the plugin will refuse to work until one is added.**
 
