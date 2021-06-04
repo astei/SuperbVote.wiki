@@ -153,7 +153,7 @@ This is a list of rewards to dispense.
 
 This option specifies the conditions that must be met in order for the reward to be given to the player.
 
-* **default**: Marks the default reward. Can't be used with any other matcher and can only appear once in your confgiuration. (Previous versions used an empty `if: {}` block to accomplish this. For backwards compatibility, this is still supported.)
+* **default**: Marks the default reward. Can't be used with any other matcher and can only appear once in your configuration. (Previous versions used an empty `if: {}` block to accomplish this. For backwards compatibility, this is still supported.)
 * **permission**: Matches if the player has the specified permission. Requires that the player be online to be able to match this reward.
 * **chance-fractional**: Matches if a <code>1/x</code> chance is met. For instance, if this is set to `8`, then one out of eight times, this reward will match.
 * **chance-percentage**: Matches if a <code>x%</code> chance is met. For instance, if this is set to `8`, then this reward will match with 8% probability.
