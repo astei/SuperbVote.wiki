@@ -12,3 +12,4 @@
 * [[Signs]]
 
 Where are the placeholders ?
+Click * [[Signs]] to view them
