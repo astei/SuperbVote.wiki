@@ -10,3 +10,5 @@
 
 * [[Commands]]
 * [[Signs]]
+
+Where are the placeholders ?
