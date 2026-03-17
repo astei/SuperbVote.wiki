@@ -11,5 +11,5 @@
 * [[Commands]]
 * [[Signs]]
 
-Where are the placeholders ?
-Click * [[Signs]] to view them
+Where are the placeholders?
+Click --> [[Signs]] <-- to view them
